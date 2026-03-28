@@ -23,7 +23,7 @@ public abstract class AbstractWeatherService<T extends AbstractWeatherResponse> 
     protected final AppConfig    appConfig;
 
     /** Fixed algorithm - validate, build URL, call API, map, validate result. */
-    public final T fetch(String city) {
+    public T fetch(String city) {
         validateCity(city);
         String url = buildUrl(city);
         log.debug("[{}] Fetching: {}", getServiceName(), url);

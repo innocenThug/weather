@@ -7,7 +7,7 @@ COPY pom.xml .
 RUN mvn dependency:go-offline -B
 
 COPY src ./src
-RUN mvn clean package -DskipTests -B
+RUN mvn -DskipTests clean package
 
 # Stage 2: Run
 FROM eclipse-temurin:17-jre-alpine
