@@ -1,0 +1,22 @@
+services:
+
+  # ── Spring Boot Web Service ────────────────────────────────────────────────
+  - type: web
+    name: weatherwise
+    runtime: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/weatherwise-1.0.0.jar
+    plan: free
+    envVars:
+      - key: WEATHER_API_KEY
+        sync: false        # set this manually in Render dashboard
+      - key: DATABASE_URL
+        fromDatabase:
+          name: weatherwise-db
+          property: connectionString
+
+# ── PostgreSQL Database ────────────────────────────────────────────────────
+databases:
+  - name: weatherwise-db
+    databaseName: weatherwise
+    plan: free

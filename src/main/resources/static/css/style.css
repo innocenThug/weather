@@ -1,0 +1,77 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    transition: background 0.5s;
+}
+
+/* Background themes */
+.hero-bg  { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+.sunny    { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.cloudy   { background: linear-gradient(135deg, #485563, #29323c); }
+.rainy    { background: linear-gradient(135deg, #1a1a2e, #3a3a5c); }
+.snowy    { background: linear-gradient(135deg, #e0eafc, #cfdef3); }
+.stormy   { background: linear-gradient(135deg, #1c1c1c, #4a4a4a); }
+.default  { background: linear-gradient(135deg, #141e30, #243b55); }
+
+/* Current weather card */
+.weather-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+/* Forecast cards */
+.forecast-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    transition: transform 0.2s;
+}
+.forecast-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Stat boxes */
+.stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dynamic city photo background */
+.city-bg {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.city-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.50);
+    z-index: 0;
+}
+
+.city-bg > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Search box */
+.search-box {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 10px;
+}
+.search-box::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+.search-box:focus {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(255, 200, 0, 0.4);
+    border-color: #ffd200;
+}

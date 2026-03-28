@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>WeatherWise</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="hero-bg d-flex align-items-center justify-content-center min-vh-100">
+
+    <div class="text-center text-white p-4" style="max-width: 600px; width: 100%;">
+        <h1 class="display-3 fw-bold mb-2">&#127780; WeatherWise</h1>
+        <p class="lead mb-4">Real-time weather &amp; 5-day forecasts for any city</p>
+
+        <form action="/weather" method="get"
+              class="d-flex justify-content-center gap-2 mb-4">
+            <input type="text" name="city"
+                   class="form-control form-control-lg search-box"
+                   placeholder="Enter city name..." required autocomplete="off"/>
+            <button type="submit" class="btn btn-warning btn-lg px-4 fw-bold">
+                Search
+            </button>
+        </form>
+
+        <!-- Trending Cities -->
+        <div th:if="${not #maps.isEmpty(trending)}" class="mb-3">
+            <p class="opacity-75 small mb-2">&#128293; Trending</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <a th:each="entry : ${trending}"
+                   th:href="@{/weather(city=${entry.key})}"
+                   th:text="${entry.key} + ' (' + ${entry.value} + ')'"
+                   class="btn btn-sm btn-outline-light rounded-pill">
+                </a>
+            </div>
+        </div>
+
+        <!-- Session Search History -->
+        <div th:if="${not #lists.isEmpty(sessionHistory)}" class="mb-3">
+            <p class="opacity-75 small mb-2">&#128336; Your recent searches</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <a th:each="h : ${sessionHistory}"
+                   th:href="@{/weather(city=${h.cityName})}"
+                   th:text="${h.cityName} + ', ' + ${h.country}"
+                   class="btn btn-sm btn-outline-warning rounded-pill">
+                </a>
+            </div>
+            <form action="/history/clear" method="post" class="mt-3">
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Clear history
+                </button>
+            </form>
+        </div>
+
+        <p class="mt-3 opacity-75 small">
+            Try: London &middot; Tokyo &middot; Mumbai &middot; New York &middot; Sydney
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

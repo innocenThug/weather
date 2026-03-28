@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: weatherwise-db
+    environment:
+      POSTGRES_DB: weatherwise
+      POSTGRES_USER: weatheruser
+      POSTGRES_PASSWORD: yourpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weatheruser -d weatherwise"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  weatherwise:
+    build: .
+    container_name: weatherwise-app
+    ports:
+      - "8080:8080"
+    environment:
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/weatherwise
+      - SPRING_DATASOURCE_USERNAME=weatheruser
+      - SPRING_DATASOURCE_PASSWORD=yourpassword
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider",
+             "http://localhost:8080/api/v1/weather/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
