@@ -38,27 +38,6 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Dynamic city photo background */
-.city-bg {
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    position: relative;
-}
-
-.city-bg::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.50);
-    z-index: 0;
-}
-
-.city-bg > * {
-    position: relative;
-    z-index: 1;
-}
-
 /* Search box */
 .search-box {
     background: rgba(255, 255, 255, 0.2);

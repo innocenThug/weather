@@ -51,15 +51,9 @@ public class WeatherController {
         List<SearchHistory> sessionHistory =
             searchHistoryService.getSessionHistory(session.getId());
 
-        // City background image from Unsplash (no API key needed)
-        String bgImageUrl = "https://source.unsplash.com/1600x900/?"
-            + current.getCityName().toLowerCase().replace(" ", "+")
-            + "+city+skyline";
-
         model.addAttribute("weather",        current);
         model.addAttribute("forecast",       forecast);
         model.addAttribute("city",           city);
-        model.addAttribute("bgImageUrl",     bgImageUrl);
         model.addAttribute("sessionHistory", sessionHistory);
         model.addAttribute("trending",       searchHistoryService.getTrendingCities());
 
